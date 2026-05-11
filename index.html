@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <style>
+    #container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ima {
+      width: 300px;
+      height: 300px;
+    }
+    .text {
+      font-size: 20px;
+    }
+  </style>
+  <body>
+    <button id="btn">Show boxes</button>
+    <div id="container"></div>
+    <script>
+      const url =
+        "https://restcountries.com/v3.1/all?fields=name,flags,population,region";
+      const cont = document.getElementById("container");
+      async function addBox() {
+        const response = await fetch(url);
+        const data = await response.json();
+        const boxes = data;
+        for (let i = 0; i < boxes.length; i++) {
+          const box = document.createElement("div");
+          box.innerHTML = `
+      <img class="ima" src="${boxes[i].flags.png}" />
+      <h2>${boxes[i].name.common}</h2>
+      <h3>${boxes[i].population}$</h3>
+    `;
+          container.appendChild(box);
+        }
+      }
+      document.getElementById("btn").addEventListener("click", addBox);
+    </script>
+  </body>
+</html>
